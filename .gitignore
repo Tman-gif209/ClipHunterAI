@@ -1,0 +1,16 @@
+node_modules/
+.venv/
+.venv-1/
+
+.next/
+dist/
+build/
+
+downloads/
+clips/
+
+__pycache__/
+*.pyc
+
+.env
+.env.local
