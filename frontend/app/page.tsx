@@ -51,21 +51,24 @@ const generateClips = async () => {
     const progressInterval = setInterval(async () => {
   try {
     const response = await fetch(
-      "http://127.0.0.1:8000/progress"
+      "https://cliphunterai-backend.onrender.com/progress"
     );
 
     const data = await response.json();
 
-    clearInterval(progressInterval);
     setProgress(data.percent);
     setStatus(data.status);
+
+    if (data.percent >= 100) {
+      clearInterval(progressInterval);
+    }
   } catch (err) {
     console.error(err);
   }
 }, 1000);
 
     const response = await fetch(
-      "http://127.0.0.1:8000/generate-clips",
+      "https://cliphunterai-backend.onrender.com/generate-clips",
       {
         method: "POST",
         body: formData,
@@ -492,7 +495,7 @@ const generateClips = async () => {
                 className="w-full rounded-xl mb-6"
               >
                 <source
-                  src={`http://127.0.0.1:8000${clip.clip}`}
+                  src={`https://cliphunterai-backend.onrender.com${clip.clip}`}
                   type="video/mp4"
                 />
 
@@ -520,7 +523,7 @@ const generateClips = async () => {
                 </button>
 
                 <a
-                  href={`http://127.0.0.1:8000${clip.clip}`}
+                  href = {`https://cliphunterai-backend.onrender.com${clip.clip}`}
                   download
                   className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg"
                 >
