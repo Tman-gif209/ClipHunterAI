@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+moviepy
+openai-whisper
+yt-dlp
+ffmpeg-python
+numpy
+torch
