@@ -34,17 +34,17 @@ def download_video(url: str) -> str:
     output_template = os.path.join(DOWNLOAD_FOLDER, f"{unique_id}.%(ext)s")
 
     ydl_opts = {
-        "format": "bestvideo[height<=720]+bestaudio/best[height<=720]",
-        "outtmpl": output_template,
-        "merge_output_format": "mp4",
-        "quiet": False,
-        "noplaylist": True,
-        "nocheckcertificate": True,
-        "geo_bypass": True,
-        "extractor_retries": 5,
-        "retries": 10,
-    }
-
+    "format": "bv*+ba/b",
+    "outtmpl": output_template,
+    "merge_output_format": "mp4",
+    "quiet": False,
+    "noplaylist": True,
+    "nocheckcertificate": True,
+    "geo_bypass": True,
+    "extractor_retries": 5,
+    "retries": 10,
+}
+    
     # Attach cookies if available in the environment
     # Attach cookies if available in the environment
     cookie_file = get_cookie_file()
@@ -64,12 +64,14 @@ def download_video(url: str) -> str:
             info = ydl.extract_info(url, download=True)
             downloaded_file = ydl.prepare_filename(info)
 
-    except Exception as e:
-        print("=" * 80)
-        print("DOWNLOAD TRACEBACK")
-        print(traceback.format_exc())
-        print("=" * 80)
-        raise
+    except Exception:
+        print("Primary format failed, trying fallback...")
+
+        ydl_opts["format"] = "best"
+
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+            info = ydl.extract_info(url, download=True)
+            downloaded_file = ydl.prepare_filename(info)
 
     base = os.path.splitext(downloaded_file)[0]
     mp4_file = base + ".mp4"
