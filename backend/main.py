@@ -49,15 +49,6 @@ progress = {
 # CORS
 # =====================================
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
-        "*"
-    ],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 
 # =====================================
 # Folders
@@ -470,12 +461,12 @@ async def generate_clips(
         progress["status"] = "Failed ❌"
         progress["percent"] = 0
 
-    print("=" * 80)
-    print("FULL TRACEBACK")
-    print(traceback.format_exc())
-    print("=" * 80)
+        print("=" * 80)
+        print("FULL TRACEBACK")
+        print(traceback.format_exc())
+        print("=" * 80)
 
-    return JSONResponse(
-        status_code=500,
-        content={"detail": f"ERROR: {str(e)}"}
-    )
+        return JSONResponse(
+            status_code=500,
+            content={"detail": f"ERROR: {str(e)}"}
+        )
