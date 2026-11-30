@@ -38,9 +38,17 @@ def download_video(url: str) -> str:
     }
 
     # Attach cookies if available in the environment
+    # Attach cookies if available in the environment
     cookie_file = get_cookie_file()
+
+    print("COOKIE FILE:", cookie_file)
+    print("HAS COOKIE ENV:", bool(os.environ.get("YOUTUBE_COOKIES_BASE64")))
+
     if cookie_file:
+        print("Using YouTube cookies")
         ydl_opts["cookiefile"] = cookie_file
+    else:
+        print("No YouTube cookies found")
 
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         info = ydl.extract_info(url, download=True)
