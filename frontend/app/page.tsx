@@ -76,6 +76,7 @@ const generateClips = async () => {
     );
 
     const data = await response.json();
+    clearInterval(progressInterval);
 
     console.log(data);
 
