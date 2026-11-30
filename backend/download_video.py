@@ -3,10 +3,12 @@ import os
 import tempfile
 import uuid
 import yt_dlp
+import traceback
 
 # Use system temp directory (e.g., /tmp on Linux/serverless) or local folder
 DOWNLOAD_FOLDER = os.path.join(tempfile.gettempdir(), "downloads")
 os.makedirs(DOWNLOAD_FOLDER, exist_ok=True)
+
 
 
 def get_cookie_file():
@@ -69,9 +71,18 @@ def download_video(url: str) -> str:
     else:
         print("No YouTube cookies found")
 
-    with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-        info = ydl.extract_info(url, download=True)
-        downloaded_file = ydl.prepare_filename(info)
+    try:
+
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+            info = ydl.extract_info(url, download=True)
+            downloaded_file = ydl.prepare_filename(info)
+
+    except Exception as e:
+        print("=" * 80)
+        print("DOWNLOAD TRACEBACK")
+        print(traceback.format_exc())
+        print("=" * 80)
+        raise
 
     base = os.path.splitext(downloaded_file)[0]
     mp4_file = base + ".mp4"

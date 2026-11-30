@@ -5,6 +5,8 @@ from fastapi.staticfiles import StaticFiles
 import os
 import uuid
 import re
+import traceback
+from fastapi.responses import JSONResponse
 
 from transcribe import transcribe_video
 from highlights import find_highlights
@@ -122,9 +124,14 @@ async def upload_video(file: UploadFile = File(...)):
         }
 
     except Exception as e:
-        raise HTTPException(
-            status_code=500,
-            detail=str(e)
+        print("=" * 80)
+        print("FULL TRACEBACK")
+        print(traceback.format_exc())
+        print("=" * 80)
+
+        return JSONResponse(
+                status_code=500,
+                content={"detail": f"ERROR: {str(e)}"}
         )
 
 # =====================================
@@ -448,14 +455,15 @@ async def generate_clips(
         }
 
     except Exception as e:
-
         progress["status"] = "Failed ❌"
         progress["percent"] = 0
 
-        print("GENERATION FAILED:")
-        print(str(e))
+    print("=" * 80)
+    print("FULL TRACEBACK")
+    print(traceback.format_exc())
+    print("=" * 80)
 
-        raise HTTPException(
-            status_code=500,
-            detail=str(e)
-        )
+    return JSONResponse(
+        status_code=500,
+        content={"detail": f"ERROR: {str(e)}"}
+    )
