@@ -35,6 +35,11 @@ def download_video(url: str) -> str:
 
     ydl_opts = {
     "format": "best",
+    "extractor_args": {
+        "youtube": {
+            "player_client": ["android"]
+        }
+    },
     "outtmpl": output_template,
     "merge_output_format": "mp4",
     "quiet": False,
@@ -43,6 +48,11 @@ def download_video(url: str) -> str:
     "geo_bypass": True,
     "extractor_retries": 5,
     "retries": 10,
+    "user_agent": (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/131.0.0.0 Safari/537.36"
+),
 }
     
     # Attach cookies if available in the environment
@@ -63,19 +73,8 @@ def download_video(url: str) -> str:
             info = ydl.extract_info(url, download=True)
             downloaded_file = ydl.prepare_filename(info)
 
-    except Exception:
-        print("Primary format failed, trying fallback...")
-
-        ydl_opts["format"] = "best"
-
-        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            info = ydl.extract_info(url, download=True)
-            downloaded_file = ydl.prepare_filename(info)
-
-    base = os.path.splitext(downloaded_file)[0]
-    mp4_file = base + ".mp4"
-
-    if os.path.exists(mp4_file):
-        return mp4_file
-
+    except Exception as e:
+        print("DOWNLOAD ERROR:", str(e))
+        raise
+        
     return downloaded_file
