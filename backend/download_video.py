@@ -9,28 +9,36 @@ DOWNLOAD_FOLDER = os.path.join(tempfile.gettempdir(), "downloads")
 os.makedirs(DOWNLOAD_FOLDER, exist_ok=True)
 
 
-def get_cookie_file() -> str | None:
-    """Decodes YOUTUBE_COOKIES_BASE64 from env and writes it to a temp file."""
+def get_cookie_file():
     cookies_b64 = os.environ.get("YOUTUBE_COOKIES_BASE64")
+
     if not cookies_b64:
+        print("No cookie env found")
         return None
 
-    cookie_path = os.path.join(tempfile.gettempdir(), "yt_cookies.txt")
+    cookie_path = os.path.join(
+        tempfile.gettempdir(),
+        "yt_cookies.txt"
+    )
 
-    decoded = base64.b64decode(cookies_b64)
+    try:
+        decoded = base64.b64decode(cookies_b64)
 
-    print("COOKIE SIZE:", len(decoded))
-    print("COOKIE FIRST BYTES:", decoded[:20])
+        with open(cookie_path, "wb") as f:
+            f.write(decoded)
 
-    with open(cookie_path, "wb") as f:
-        f.write(decoded)
+        print("Cookie file written:", cookie_path)
 
-    # inspect what was written
-    with open(cookie_path, "rb") as f:
-        print("FILE FIRST BYTES:", f.read(20))
+        with open(cookie_path, "rb") as f:
+            first_bytes = f.read(50)
 
-    return cookie_path
+        print("Cookie preview:", first_bytes)
 
+        return cookie_path
+
+    except Exception as e:
+        print("COOKIE ERROR:", e)
+        raise
 
 def download_video(url: str) -> str:
     unique_id = str(uuid.uuid4())
