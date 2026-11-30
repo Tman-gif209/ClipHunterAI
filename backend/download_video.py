@@ -34,7 +34,7 @@ def download_video(url: str) -> str:
     output_template = os.path.join(DOWNLOAD_FOLDER, f"{unique_id}.%(ext)s")
 
     ydl_opts = {
-    "format": "bv*+ba/b",
+    "format": "best",
     "outtmpl": output_template,
     "merge_output_format": "mp4",
     "quiet": False,
@@ -50,8 +50,7 @@ def download_video(url: str) -> str:
     cookie_file = get_cookie_file()
 
     print("COOKIE FILE:", cookie_file)
-    print("HAS COOKIE ENV:", bool(os.environ.get("YOUTUBE_COOKIES_BASE64")))
-
+    print("COOKIE EXISTS:", os.path.exists(cookie_file) if cookie_file else False)
     if cookie_file:
         print("Using YouTube cookies")
         ydl_opts["cookiefile"] = cookie_file
