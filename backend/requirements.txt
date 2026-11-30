@@ -2,8 +2,8 @@ fastapi
 uvicorn
 python-multipart
 moviepy
-openai-whisper
+faster-whisper
 yt-dlp
 ffmpeg-python
 numpy
-torch
+ctranslate2

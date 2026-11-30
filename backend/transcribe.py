@@ -1,6 +1,6 @@
 import os
 import time
-import whisper
+from faster_whisper import WhisperModel
 
 model = None
 
@@ -8,14 +8,13 @@ def get_model():
     global model
 
     if model is None:
-        print("=" * 60)
-        print("LOADING WHISPER MODEL")
-        print("=" * 60)
-
-        model = whisper.load_model("base")
-
-        print("WHISPER MODEL LOADED")
-        print("=" * 60)
+        print("Loading Faster Whisper model...")
+        model = WhisperModel(
+            "base",
+            device="cpu",
+            compute_type="int8"
+        )
+        print("Faster Whisper model loaded.")
 
     return model
 
@@ -55,140 +54,60 @@ def extract_words(segments):
 
 
 def transcribe_video(video_path):
-    """
-    Transcribe video using Whisper.
-    Returns:
-    - full text
-    - segments
-    - word timestamps
-    """
-
     if not os.path.exists(video_path):
-
-        raise Exception(
-            f"Video not found: "
-            f"{video_path}"
-        )
+        raise Exception(f"Video not found: {video_path}")
 
     print("=" * 60)
     print("STARTING TRANSCRIPTION")
     print("=" * 60)
-    print(f"VIDEO: {video_path}")
 
     start_time = time.time()
 
     try:
+        model = get_model()
 
-        whisper_model = get_model()
-
-        result = whisper_model.transcribe(
+        segments_generator, info = model.transcribe(
             video_path,
-            word_timestamps=True,
-            fp16=False,
-            verbose=False,
+            word_timestamps=True
         )
 
-        processing_time = (
-            time.time() - start_time
-        )
-
-        raw_segments = result.get(
-            "segments",
-            []
-        )
+        segments = list(segments_generator)
 
         clean_segments = []
+        full_text = ""
 
-        for segment in raw_segments:
+        for segment in segments:
+            text = segment.text.strip()
 
-            try:
+            clean_segments.append({
+                "start": float(segment.start),
+                "end": float(segment.end),
+                "text": text,
+                "words": []
+            })
 
-                start = float(
-                    segment.get(
-                        "start",
-                        0
-                    )
-                )
+            full_text += text + " "
 
-                end = float(
-                    segment.get(
-                        "end",
-                        0
-                    )
-                )
-
-                text = (
-                    segment.get(
-                        "text",
-                        ""
-                    ).strip()
-                )
-
-                if not text:
-                    continue
-
-                if end <= start:
-                    continue
-
-                clean_segments.append(
-                    segment
-                )
-
-            except Exception:
-                continue
-
-        words = extract_words(
-            clean_segments
-        )
+        processing_time = time.time() - start_time
 
         print(
-            f"TRANSCRIPTION COMPLETED IN "
-            f"{processing_time:.2f} SECONDS"
+            f"TRANSCRIPTION COMPLETED IN {processing_time:.2f} SECONDS"
         )
-
-        print(
-            f"LANGUAGE: "
-            f"{result.get('language', 'unknown')}"
-        )
-
-        print(
-            f"SEGMENTS: "
-            f"{len(clean_segments)}"
-        )
-
-        print(
-            f"WORDS: "
-            f"{len(words)}"
-        )
-
-        print("=" * 60)
+        print(f"LANGUAGE: {info.language}")
+        print(f"SEGMENTS: {len(clean_segments)}")
 
         return {
             "success": True,
-            "text": result.get(
-                "text",
-                ""
-            ).strip(),
+            "text": full_text.strip(),
             "segments": clean_segments,
-            "words": words,
-            "language": result.get(
-                "language",
-                "unknown"
-            ),
-            "segment_count": len(
-                clean_segments
-            ),
-            "word_count": len(
-                words
-            ),
-            "processing_time": round(
-                processing_time,
-                2
-            ),
+            "words": [],
+            "language": info.language,
+            "segment_count": len(clean_segments),
+            "word_count": 0,
+            "processing_time": round(processing_time, 2),
         }
 
     except Exception as e:
-
         print("=" * 60)
         print("TRANSCRIPTION FAILED")
         print("=" * 60)
@@ -196,6 +115,5 @@ def transcribe_video(video_path):
         print("=" * 60)
 
         raise Exception(
-            f"Transcription failed: "
-            f"{str(e)}"
+            f"Transcription failed: {str(e)}"
         )
