@@ -34,10 +34,10 @@ def download_video(url: str) -> str:
     output_template = os.path.join(DOWNLOAD_FOLDER, f"{unique_id}.%(ext)s")
 
     ydl_opts = {
-    "format": "best",
+    "format": "bv*+ba/b/best",
     "extractor_args": {
         "youtube": {
-            "player_client": ["android", "web"]
+            "player_client": ["android","ios", "web"]
         }
     },
     "outtmpl": output_template,
