@@ -16,8 +16,19 @@ def get_cookie_file() -> str | None:
         return None
 
     cookie_path = os.path.join(tempfile.gettempdir(), "yt_cookies.txt")
+
+    decoded = base64.b64decode(cookies_b64)
+
+    print("COOKIE SIZE:", len(decoded))
+    print("COOKIE FIRST BYTES:", decoded[:20])
+
     with open(cookie_path, "wb") as f:
-        f.write(base64.b64decode(cookies_b64))
+        f.write(decoded)
+
+    # inspect what was written
+    with open(cookie_path, "rb") as f:
+        print("FILE FIRST BYTES:", f.read(20))
+
     return cookie_path
 
 
