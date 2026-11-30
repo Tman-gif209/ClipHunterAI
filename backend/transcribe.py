@@ -2,15 +2,22 @@ import os
 import time
 import whisper
 
+model = None
 
-print("=" * 60)
-print("LOADING WHISPER MODEL")
-print("=" * 60)
+def get_model():
+    global model
 
-model = whisper.load_model("base")
+    if model is None:
+        print("=" * 60)
+        print("LOADING WHISPER MODEL")
+        print("=" * 60)
 
-print("WHISPER MODEL LOADED")
-print("=" * 60)
+        model = whisper.load_model("base")
+
+        print("WHISPER MODEL LOADED")
+        print("=" * 60)
+
+    return model
 
 
 def extract_words(segments):
@@ -72,7 +79,9 @@ def transcribe_video(video_path):
 
     try:
 
-        result = model.transcribe(
+        whisper_model = get_model()
+
+        result = whisper_model.transcribe(
             video_path,
             word_timestamps=True,
             fp16=False,
