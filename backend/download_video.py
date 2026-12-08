@@ -35,7 +35,7 @@ def download_video(url: str) -> str:
 
     
     ydl_opts = {
-        "format": "best",
+        "format": "bestvideo+bestaudio/best",
         "outtmpl": output_template,
         "merge_output_format": "mp4",
         "quiet": False,
@@ -61,11 +61,16 @@ def download_video(url: str) -> str:
     try:
         print("YT-DLP VERSION:", yt_dlp.version.__version__)
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            formats = ydl.extract_info(url, download=False)
+            info = ydl.extract_info(url, download=False)
 
-            for f in formats.get("formats", []):
-                print(f.get("format_id"), f.get("ext"))
-                
+            print("Available formats:")
+            for f in info.get("formats", []):
+                print(
+                    f.get("format_id"),
+                    f.get("ext"),
+                    f.get("resolution")
+                )
+
             info = ydl.extract_info(url, download=True)
             downloaded_file = ydl.prepare_filename(info)
 
