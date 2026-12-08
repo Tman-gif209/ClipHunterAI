@@ -34,7 +34,7 @@ def download_video(url: str) -> str:
     output_template = os.path.join(DOWNLOAD_FOLDER, f"{unique_id}.%(ext)s")
 
     ydl_opts = {
-    "format": "bv*+ba/b/best",
+    "format": "bestvideo+bestaudio/best",
     "extractor_args": {
         "youtube": {
             "player_client": ["android","ios", "web"]
@@ -70,6 +70,11 @@ def download_video(url: str) -> str:
     try:
 
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+            formats = ydl.extract_info(url, download=False)
+
+            for f in formats.get("formats", []):
+                print(f.get("format_id"), f.get("ext"))
+                
             info = ydl.extract_info(url, download=True)
             downloaded_file = ydl.prepare_filename(info)
 
