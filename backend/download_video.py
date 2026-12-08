@@ -34,12 +34,18 @@ def download_video(url: str) -> str:
     output_template = os.path.join(DOWNLOAD_FOLDER, f"{unique_id}.%(ext)s")
 
     ydl_opts = {
-    "format": "worst",
+    "format": "best",
     "outtmpl": output_template,
     "quiet": False,
     "noplaylist": True,
     "retries": 10,
+    "extractor_args": {
+        "youtube": {
+            "player_client": ["web"]
+        }
+    }
 }
+    ydl.extract_info(url, download=False)
     
     # Attach cookies if available in the environment
     # Attach cookies if available in the environment
