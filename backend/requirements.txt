@@ -3,7 +3,7 @@ uvicorn
 python-multipart
 moviepy
 faster-whisper
-yt-dlp>=2026.01.01
+yt-dlp>=2026.11.01
 ffmpeg-python
 numpy
 ctranslate2

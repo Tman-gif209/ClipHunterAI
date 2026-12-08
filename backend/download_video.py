@@ -33,26 +33,17 @@ def download_video(url: str) -> str:
     unique_id = str(uuid.uuid4())
     output_template = os.path.join(DOWNLOAD_FOLDER, f"{unique_id}.%(ext)s")
 
+    
     ydl_opts = {
-    "format": "bestvideo+bestaudio/best",
-    "extractor_args": {
-        "youtube": {
-            "player_client": ["web"]
-        }
-    },
-    "outtmpl": output_template,
-    "merge_output_format": "mp4",
-    "quiet": False,
-    "noplaylist": True,
-    "nocheckcertificate": True,
-    "geo_bypass": True,
-    "extractor_retries": 5,
-    "retries": 10,
-    "user_agent": (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) "
-    "Chrome/131.0.0.0 Safari/537.36"
-),
+        "format": "best",
+        "outtmpl": output_template,
+        "merge_output_format": "mp4",
+        "quiet": False,
+        "noplaylist": True,
+        "nocheckcertificate": True,
+        "geo_bypass": True,
+        "extractor_retries": 5,
+     "retries": 10,
 }
     
     # Attach cookies if available in the environment
