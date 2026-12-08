@@ -33,16 +33,12 @@ def download_video(url: str) -> str:
     unique_id = str(uuid.uuid4())
     output_template = os.path.join(DOWNLOAD_FOLDER, f"{unique_id}.%(ext)s")
 
-    
     ydl_opts = {
-    "format": "bestvideo+bestaudio/best",
+    "format": "worst",
     "outtmpl": output_template,
-    "merge_output_format": "mp4",
-    "noplaylist": True,
     "quiet": False,
-    "extractor_retries": 10,
+    "noplaylist": True,
     "retries": 10,
-    "nocheckcertificate": True,
 }
     
     # Attach cookies if available in the environment
@@ -58,7 +54,7 @@ def download_video(url: str) -> str:
         print("No YouTube cookies found")
 
     try:
-        print("YT-DLP VERSION:", yt_dlp.version.__version__)
+        print("YDL OPTIONS:", ydl_opts)
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
             info = ydl.extract_info(url, download=True)
             downloaded_file = ydl.prepare_filename(info)
