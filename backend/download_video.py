@@ -47,15 +47,12 @@ def download_video(url: str) -> str:
 
     print("COOKIE FILE:", cookie_file)
     print("COOKIE EXISTS:", os.path.exists(cookie_file) if cookie_file else False)
-    if cookie_file:
-        print("Using YouTube cookies")
-        ydl_opts["cookiefile"] = cookie_file
-    else:
-        print("No YouTube cookies found")
+    print("TESTING WITHOUT COOKIES")
 
     try:
         print("YDL OPTIONS:", ydl_opts)
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+            print("YDL OPTIONS:", ydl_opts)
             info = ydl.extract_info(url, download=True)
             downloaded_file = ydl.prepare_filename(info)
 
