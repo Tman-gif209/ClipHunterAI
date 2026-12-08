@@ -37,7 +37,7 @@ def download_video(url: str) -> str:
     "format": "bestvideo+bestaudio/best",
     "extractor_args": {
         "youtube": {
-            "player_client": ["android","ios", "web"]
+            "player_client": ["web"]
         }
     },
     "outtmpl": output_template,
