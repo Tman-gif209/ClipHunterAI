@@ -30,11 +30,12 @@ def get_cookie_file():
     return cookie_path
 
 def download_video(url: str) -> str:
+    print("DOWNLOAD_VIDEO_VERSION_6")
     unique_id = str(uuid.uuid4())
     output_template = os.path.join(DOWNLOAD_FOLDER, f"{unique_id}.%(ext)s")
 
     ydl_opts = {
-    "format": "best",
+    "format": "b",
     "outtmpl": output_template,
     "quiet": False,
     "noplaylist": True,
