@@ -59,7 +59,7 @@ def download_video(url: str) -> str:
         print("No YouTube cookies found")
 
     try:
-
+        print("YT-DLP VERSION:", yt_dlp.version.__version__)
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
             formats = ydl.extract_info(url, download=False)
 
