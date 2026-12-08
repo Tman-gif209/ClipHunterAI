@@ -39,21 +39,11 @@ def download_video(url: str) -> str:
     "quiet": False,
     "noplaylist": True,
     "retries": 10,
-    "extractor_args": {
-        "youtube": {
-            "player_client": ["web"]
-        }
-    }
 }
-    ydl.extract_info(url, download=False)
-    
-    # Attach cookies if available in the environment
-    # Attach cookies if available in the environment
-    cookie_file = get_cookie_file()
 
-    print("COOKIE FILE:", cookie_file)
-    print("COOKIE EXISTS:", os.path.exists(cookie_file) if cookie_file else False)
+    
     print("TESTING WITHOUT COOKIES")
+    print("DOWNLOAD_VIDEO_VERSION_4")
 
     try:
         print("YDL OPTIONS:", ydl_opts)
@@ -61,9 +51,6 @@ def download_video(url: str) -> str:
             print("YDL OPTIONS:", ydl_opts)
             info = ydl.extract_info(url, download=True)
             downloaded_file = ydl.prepare_filename(info)
-
-            print("YT-DLP VERSION:", yt_dlp.version.__version__)
-            print("Downloading:", url)
 
     except Exception as e:
         print("DOWNLOAD ERROR:", str(e))
