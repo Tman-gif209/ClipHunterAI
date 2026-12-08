@@ -7,3 +7,4 @@ yt-dlp>=2026.11.01
 ffmpeg-python
 numpy
 ctranslate2
+js2py
