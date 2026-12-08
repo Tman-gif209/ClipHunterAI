@@ -61,16 +61,7 @@ def download_video(url: str) -> str:
     try:
         print("YT-DLP VERSION:", yt_dlp.version.__version__)
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            info = ydl.extract_info(url, download=False)
-
-            print("Available formats:")
-            for f in info.get("formats", []):
-                print(
-                    f.get("format_id"),
-                    f.get("ext"),
-                    f.get("resolution")
-                )
-
+        
             info = ydl.extract_info(url, download=True)
             downloaded_file = ydl.prepare_filename(info)
 
