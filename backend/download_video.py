@@ -35,15 +35,14 @@ def download_video(url: str) -> str:
 
     
     ydl_opts = {
-        "format": "bestvideo+bestaudio/best",
-        "outtmpl": output_template,
-        "merge_output_format": "mp4",
-        "quiet": False,
-        "noplaylist": True,
-        "nocheckcertificate": True,
-        "geo_bypass": True,
-        "extractor_retries": 5,
-     "retries": 10,
+    "format": "bestvideo+bestaudio/best",
+    "outtmpl": output_template,
+    "merge_output_format": "mp4",
+    "noplaylist": True,
+    "quiet": False,
+    "extractor_retries": 10,
+    "retries": 10,
+    "nocheckcertificate": True,
 }
     
     # Attach cookies if available in the environment
@@ -61,12 +60,14 @@ def download_video(url: str) -> str:
     try:
         print("YT-DLP VERSION:", yt_dlp.version.__version__)
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-        
             info = ydl.extract_info(url, download=True)
             downloaded_file = ydl.prepare_filename(info)
+
+            print("YT-DLP VERSION:", yt_dlp.version.__version__)
+            print("Downloading:", url)
 
     except Exception as e:
         print("DOWNLOAD ERROR:", str(e))
         raise
-        
+    
     return downloaded_file
