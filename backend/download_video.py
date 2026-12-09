@@ -58,12 +58,20 @@ def download_video(url: str) -> str:
         print("NO COOKIES FOUND")
 
     ydl_opts = {
-        "format": "best",
-        "outtmpl": output_template,
-        "quiet": False,
-        "noplaylist": True,
-        "retries": 10,
+    "format": "bestvideo+bestaudio/best",
+    "outtmpl": output_template,
+    "quiet": False,
+    "noplaylist": True,
+    "retries": 10,
+    "extractor_args": {
+        "youtube": {
+            "player_client": [
+                "android",
+                "web"
+            ]
+        }
     }
+}
 
     if cookie_file:
         ydl_opts["cookiefile"] = cookie_file
@@ -83,6 +91,7 @@ def download_video(url: str) -> str:
         print("NODE NOT FOUND:", str(e))
 
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+        print("YDL OPTIONS:", ydl_opts)
         info = ydl.extract_info(
             url,
             download=True
