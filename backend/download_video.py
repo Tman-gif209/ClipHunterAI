@@ -68,6 +68,20 @@ def download_video(url: str) -> str:
     if cookie_file:
         ydl_opts["cookiefile"] = cookie_file
 
+    import subprocess
+
+    try:
+        result = subprocess.run(
+            ["node", "--version"],
+            capture_output=True,
+            text=True
+        )
+
+        print("NODE VERSION:", result.stdout)
+
+    except Exception as e:
+        print("NODE NOT FOUND:", str(e))
+
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         info = ydl.extract_info(
             url,
