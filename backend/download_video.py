@@ -22,20 +22,25 @@ def download_video(url: str) -> str:
         f"{unique_id}.%(ext)s"
     )
 
+    cookie_file = get_cookie_file()
+
+    print("COOKIE FILE:", cookie_file)
+
+    if cookie_file:
+        print("COOKIES LOADED")
+    else:
+        print("NO COOKIES FOUND")
+
     ydl_opts = {
         "format": "best",
         "outtmpl": output_template,
         "quiet": False,
         "noplaylist": True,
         "retries": 10,
-        "extractor_args": {
-            "youtube": {
-                "player_client": [
-                    "android"
-                ]
-            }
-        }
     }
+
+    if cookie_file:
+        ydl_opts["cookiefile"] = cookie_file
 
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         info = ydl.extract_info(
