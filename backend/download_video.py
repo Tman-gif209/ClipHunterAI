@@ -14,6 +14,32 @@ os.makedirs(
 )
 
 
+def get_cookie_file():
+    cookie_text = os.environ.get(
+        "YOUTUBE_COOKIES"
+    )
+
+    if not cookie_text:
+        print("No cookie env found")
+        return None
+
+    cookie_path = os.path.join(
+        tempfile.gettempdir(),
+        "yt_cookies.txt"
+    )
+
+    with open(
+        cookie_path,
+        "w",
+        encoding="utf-8"
+    ) as f:
+        f.write(cookie_text)
+
+    print("Cookie file written:", cookie_path)
+
+    return cookie_path
+
+
 def download_video(url: str) -> str:
     unique_id = str(uuid.uuid4())
 
@@ -48,8 +74,8 @@ def download_video(url: str) -> str:
             download=True
         )
 
-        downloaded_file = (
-            ydl.prepare_filename(info)
+        downloaded_file = ydl.prepare_filename(
+            info
         )
 
     return downloaded_file
